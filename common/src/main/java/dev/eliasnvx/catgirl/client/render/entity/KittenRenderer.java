@@ -1,42 +1,40 @@
 package dev.eliasnvx.catgirl.client.render.entity;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import dev.eliasnvx.catgirl.client.render.ARGB32;
 import dev.eliasnvx.catgirl.cosmetic.Coat;
 import dev.eliasnvx.catgirl.entity.neko.Kitten;
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.CatRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
-import dev.eliasnvx.catgirl.client.render.ARGB32;
 import net.minecraft.world.entity.animal.Cat;
 
 /**
  * Kitten: the vanilla cat model and renderer (sitting, lying, collar), with the vanilla coat texture closest to its
  * mod coat (referenced, not shipped). Pink and Neon have no vanilla coat: the white one, tinted.
  */
-public final class KittenRenderer extends CatRenderer implements ModelTint {
+public final class KittenRenderer extends CatRenderer {
 
-    private static final int NO_TINT = 0xFFFFFF;
-
-    /** The kitten being drawn: the tint is asked for in the middle of drawing it. Render thread only. */
-    private Coat drawing = Coat.DEFAULT;
+    private final TintedModels.TintedCat tinted;
 
     public KittenRenderer(EntityRendererProvider.Context context) {
         super(context);
+        tinted = new TintedModels.TintedCat(context.bakeLayer(ModelLayers.CAT));
+        model = tinted;
+    }
+
+    @Override
+    public void render(Cat cat, float yaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
+        Coat coat = cat instanceof Kitten kitten ? kitten.coat() : Coat.DEFAULT;
+        tinted.tint = coat == Coat.PINK || coat == Coat.NEON ? ARGB32.opaque(coat.color(Coat.Part.MAIN)) : TintedModels.NO_TINT;
+        super.render(cat, yaw, partialTick, pose, buffers, light);
     }
 
     @Override
     public ResourceLocation getTextureLocation(Cat cat) {
-        if (cat instanceof Kitten kitten) {
-            drawing = kitten.coat();
-            return texture(vanillaCoat(drawing));
-        }
-        drawing = Coat.DEFAULT;
-        return super.getTextureLocation(cat);
-    }
-
-    @Override
-    public int catgirl$tint(int color) {
-        int tint = drawing == Coat.PINK || drawing == Coat.NEON ? drawing.color(Coat.Part.MAIN) : NO_TINT;
-        return ARGB32.multiply(color, ARGB32.opaque(tint));
+        return cat instanceof Kitten kitten ? texture(vanillaCoat(kitten.coat())) : super.getTextureLocation(cat);
     }
 
     private static String vanillaCoat(Coat coat) {

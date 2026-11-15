@@ -27,10 +27,10 @@ import org.jetbrains.annotations.Nullable;
 /**
  * The cat-person rig: the player model with a skin per mob kind and variant
  * ({@code textures/entity/neko/<kind>_<n>.png}), plus the mod's own cat ears and tail in the mob's coat. Ghosts (the
- * Cat Spirit) are drawn see-through and pale. A fishing Fisher Neko sits (LivingEntityRendererMixin gives it the
- * riding pose).
+ * Cat Spirit) are drawn see-through and pale through a tinted model. A fishing Fisher Neko sits
+ * (LivingEntityRendererMixin gives it the riding pose).
  */
-public class NekoRenderer<T extends Mob & CoatedNeko> extends HumanoidMobRenderer<T, HumanoidModel<T>> implements ModelTint {
+public class NekoRenderer<T extends Mob & CoatedNeko> extends HumanoidMobRenderer<T, HumanoidModel<T>> {
 
     private static final float SHADOW = 0.5F;
     private static final Vec3 SITTING_OFFSET = new Vec3(0.0, -0.55, 0.0);
@@ -43,8 +43,11 @@ public class NekoRenderer<T extends Mob & CoatedNeko> extends HumanoidMobRendere
     private final boolean ghost;
 
     public NekoRenderer(EntityRendererProvider.Context context, String kind, boolean ghost) {
-        super(context, new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER)), SHADOW);
+        super(context, new TintedModels.TintedHumanoid<>(context.bakeLayer(ModelLayers.PLAYER)), SHADOW);
         this.ghost = ghost;
+        if (ghost) {
+            ((TintedModels.TintedHumanoid<T>) model).tint = ARGB32.color(GHOST_ALPHA, GHOST_TINT);
+        }
         for (int i = 0; i < skins.length; i++) {
             skins[i] = CatgirlMod.id("textures/entity/neko/" + kind + "_" + i + ".png");
         }
@@ -66,11 +69,6 @@ public class NekoRenderer<T extends Mob & CoatedNeko> extends HumanoidMobRendere
     protected @Nullable RenderType getRenderType(T entity, boolean bodyVisible, boolean translucent, boolean glowing) {
         return ghost ? RenderType.entityTranslucent(getTextureLocation(entity))
                 : super.getRenderType(entity, bodyVisible, translucent, glowing);
-    }
-
-    @Override
-    public int catgirl$tint(int color) {
-        return ghost ? ARGB32.color(GHOST_ALPHA, GHOST_TINT) : color;
     }
 
     /** Ears or tail: one model per coat part, posed like the mob. */
