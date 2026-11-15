@@ -73,4 +73,4 @@ Press **Z**. You meow, notes float up, and the cats around you answer.
 - Install it on both the client and the server.
 - Works with JEI and Jade, and with Curios on NeoForge and Forge.
 
-Source, issues and the full feature list: [GitHub](https://github.com/eliasnvx/catgirl-catboy-mod). MIT license, so it's fine in any modpack.
+Every item, recipe and mechanic: the [wiki on Cubimoon](https://cubimoon.com/en/wiki/catgirl-mod). Source and issues: [GitHub](https://github.com/eliasnvx/catgirl-catboy-mod). MIT license, so it's fine in any modpack.

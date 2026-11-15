@@ -9,6 +9,7 @@
   <a href="https://files.minecraftforge.net/"><img src="https://img.shields.io/badge/Forge-1.20.1-5A6E8C?style=for-the-badge" alt="Forge 1.20.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-53C2A9?style=for-the-badge" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/Version-0.1.0-F7A1B8?style=for-the-badge" alt="Version 0.1.0">
+  <a href="https://cubimoon.com/en/wiki/catgirl-mod"><img src="https://img.shields.io/badge/Wiki-Cubimoon-8A7CF0?style=for-the-badge" alt="Wiki on Cubimoon"></a>
 </p>
 
 <p align="center">
@@ -24,7 +25,8 @@
   <a href="#snacks">Snacks</a> ·
   <a href="#nekos">Nekos</a> ·
   <a href="#install">Install</a> ·
-  <a href="#faq">FAQ</a>
+  <a href="#faq">FAQ</a> ·
+  <a href="https://cubimoon.com/en/wiki/catgirl-mod">Wiki</a>
 </p>
 
 ---
@@ -151,6 +153,8 @@ Advancements to chase: *First Meow*, *Herding Cats*, *Full Neko*, *Nine Lives*, 
 
 Works with **JEI** (info pages for every item, coats as separate entries) and **Jade**, and with **Curios** on NeoForge
 and Forge.
+
+Every item, recipe and mechanic: the [wiki on Cubimoon](https://cubimoon.com/en/wiki/catgirl-mod).
 
 <p align="center"><img src="docs/images/header_faq.png" alt="FAQ"></p>
 
