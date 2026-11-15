@@ -7,7 +7,7 @@
   <a href="https://fabricmc.net/"><img src="https://img.shields.io/badge/Fabric-0.19.5+-DBD0B4?style=for-the-badge" alt="Fabric"></a>
   <a href="https://minecraftforge.net/"><img src="https://img.shields.io/badge/Forge-47-E68A00?style=for-the-badge" alt="Forge"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-53C2A9?style=for-the-badge" alt="MIT license"></a>
-  <img src="https://img.shields.io/badge/Version-0.1.0-F7A1B8?style=for-the-badge" alt="Version 0.1.0">
+  <img src="https://img.shields.io/badge/Version-0.1.1-F7A1B8?style=for-the-badge" alt="Version 0.1.1">
 </p>
 
 <p align="center">
