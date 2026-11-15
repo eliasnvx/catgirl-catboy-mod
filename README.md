@@ -8,7 +8,7 @@
   <a href="https://neoforged.net/"><img src="https://img.shields.io/badge/NeoForge-26.3%20%7C%201.21.1-E68A00?style=for-the-badge" alt="NeoForge 26.3, 1.21.1"></a>
   <a href="https://files.minecraftforge.net/"><img src="https://img.shields.io/badge/Forge-1.20.1-5A6E8C?style=for-the-badge" alt="Forge 1.20.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-53C2A9?style=for-the-badge" alt="MIT license"></a>
-  <img src="https://img.shields.io/badge/Version-0.1.0-F7A1B8?style=for-the-badge" alt="Version 0.1.0">
+  <img src="https://img.shields.io/badge/Version-0.1.1-F7A1B8?style=for-the-badge" alt="Version 0.1.1">
   <a href="https://cubimoon.com/en/wiki/catgirl-mod"><img src="https://img.shields.io/badge/Wiki-Cubimoon-8A7CF0?style=for-the-badge" alt="Wiki on Cubimoon"></a>
 </p>
 
