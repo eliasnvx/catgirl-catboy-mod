@@ -7,6 +7,11 @@
   "authors": [
     "eliasnvx"
   ],
+  "contact": {
+    "homepage": "https://cubimoon.com/en/wiki/catgirl-mod",
+    "sources": "https://github.com/eliasnvx/catgirl-catboy-mod",
+    "issues": "https://github.com/eliasnvx/catgirl-catboy-mod/issues"
+  },
   "license": "MIT",
   "icon": "assets/catgirl/icon.png",
   "environment": "*",
